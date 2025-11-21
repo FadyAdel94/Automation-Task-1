@@ -24,4 +24,17 @@ public class InventoryPage {
     public int getProductCount() {
         return driver.findElements(products).size();
     }
+
+    public void addProductToCart(String productName) {
+        driver.findElement(By.xpath("//div[text()='"+productName+"']/ancestor::div[@class='inventory_item']//button")).click();
+    }
+    public boolean isAddToCartButtonDisplayed(String productName) {
+        return driver.findElement(By.xpath("//div[text()='"+productName+"']/ancestor::div[@class='inventory_item']//button[text()='Add to cart']")).isDisplayed();
+    }
+    public boolean isRemoveButtonDisplayed(String productName) {
+        return driver.findElement(By.xpath("//div[text()='"+productName+"']/ancestor::div[@class='inventory_item']//button[text()='Remove']")).isDisplayed();
+    }
+    public void openCart() {
+        driver.findElement(By.className("shopping_cart_link")).click();
+    }
 }
